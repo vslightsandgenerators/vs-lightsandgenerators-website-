@@ -1,0 +1,315 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../../assets/fonts/barlow-condensed-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.lighting-experience {
+  position: relative;
+  background: #000;
+}
+
+.lighting-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  overflow: clip;
+  color: #fff;
+  background: #000;
+}
+
+.lighting-world,
+.lighting-intro {
+  position: absolute;
+  inset: 0;
+}
+
+.lighting-world {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 86%, transparent);
+}
+
+.lighting-venue {
+  position: relative;
+  isolation: isolate;
+  width: max(100%, 180svh);
+  aspect-ratio: 9 / 5;
+  opacity: calc((0.32 + var(--venue-reveal, 0) * 0.68) * (1 - var(--finale, 0) * 0.24));
+  transform: translateY(calc(var(--camera-push, 0) * -0.6%))
+    scale(calc(1 + var(--camera-push, 0) * 0.035));
+  transform-origin: center 63%;
+}
+
+.lighting-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: brightness(var(--photo-brightness, 0.32)) saturate(0.82);
+}
+
+.lighting-photo-zone,
+.lighting-photo-sweep {
+  position: absolute;
+  inset: 0;
+  background-image: var(--stage-photo);
+  background-size: 100% 100%;
+  mix-blend-mode: screen;
+}
+
+.lighting-photo-zone {
+  opacity: clamp(0, (var(--light-cue, 0) - var(--light-offset)) * 4, 0.78);
+  mask-image: radial-gradient(
+    ellipse 24% 43% at var(--light-position) 57%,
+    #000 22%,
+    transparent 91%
+  );
+}
+
+.lighting-photo-sweep {
+  opacity: var(--sweep-strength, 0);
+  mask-image: radial-gradient(
+    ellipse 23% 42% at var(--sweep-position, 6%) 56%,
+    #000 14%,
+    transparent 90%
+  );
+}
+
+.lighting-experience + #about {
+  background: linear-gradient(#000, var(--background) 100px);
+}
+
+.lighting-intro {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  opacity: var(--intro, 1);
+  visibility: visible;
+  pointer-events: none;
+}
+
+.lighting-intro[inert] {
+  visibility: hidden;
+}
+
+.lighting-intro-copy {
+  width: min(calc(100% - 40px), 1160px);
+  text-align: center;
+  text-shadow:
+    0 4px 32px #000,
+    0 2px 8px #000b;
+}
+
+.lighting-intro-title {
+  font-family: "Barlow Condensed", var(--font-display);
+  font-size: clamp(48px, min(8vw, 16svh), 122px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.lighting-intro-title span {
+  color: #ff8200;
+  letter-spacing: inherit;
+}
+
+.lighting-intro-description {
+  margin-top: clamp(15px, 2.5svh, 24px);
+  color: #f7e9db;
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  line-height: 1.4;
+}
+
+.lighting-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff1d6;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  position: absolute;
+  bottom: max(36px, env(safe-area-inset-bottom));
+  min-height: 48px;
+  padding: 5px 6px 5px 16px;
+  border: 1px solid #ff820080;
+  border-radius: 40px;
+  background: #05070cee;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.lighting-scroll-icon {
+  display: grid;
+  width: 34px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff8200;
+  color: #05070c;
+}
+
+.lighting-scroll-cue:hover {
+  color: #ff8200;
+}
+
+.lighting-finale {
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(8px, 2svh, 16px);
+  width: min(100% - 28px, 900px);
+  padding: clamp(12px, 3svh, 24px) 8px;
+  text-align: center;
+  opacity: var(--finale, 0);
+  transform: translateY(calc((1 - var(--finale, 0)) * 20px));
+  text-shadow:
+    0 2px 24px #000,
+    0 0 8px #000;
+  background: radial-gradient(ellipse at center, #030812f2 0%, #030812b0 35%, transparent 72%);
+}
+
+.lighting-finale[inert] {
+  pointer-events: none;
+}
+
+.lighting-finale h1 {
+  font-size: clamp(1.8rem, min(8.4vw, 8.5svh), 5.2rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.lighting-finale h1 span {
+  color: #ff8200;
+  letter-spacing: inherit;
+}
+
+.lighting-tagline {
+  color: #fff1d6;
+  font-size: clamp(0.78rem, 2.6vw, 1.05rem);
+}
+
+.lighting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lighting-actions .site-button {
+  min-height: 44px;
+  padding-inline: clamp(10px, 3vw, 22px);
+  font-size: clamp(0.72rem, 2.5vw, 0.83rem);
+}
+
+.lighting-actions .site-button:first-child {
+  background: #ff8200;
+  color: #05070c;
+}
+
+.lighting-actions .site-button-hero-outline {
+  background: #05070cbd;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lighting-experience {
+    height: calc(100dvh + 205svh);
+  }
+
+  .lighting-panel {
+    position: sticky;
+    top: 0;
+  }
+
+  .lighting-finale {
+    visibility: var(--finale-visibility, hidden);
+  }
+
+  .site-shell:has(.lighting-experience[data-opening]) .site-header:not(.menu-open) {
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .site-shell:has(.lighting-experience[data-opening])
+    .nav-inner
+    > :is(.brand, .nav-links, .desktop-quote) {
+    opacity: var(--show-nav, 0);
+  }
+
+  .site-shell:has(.lighting-experience[data-minimal-nav]) .site-header {
+    display: none;
+  }
+
+  .site-shell:has(.lighting-experience[data-opening]) .menu-open .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-shell:has(.lighting-experience[data-opening]) .menu-open .mobile-menu {
+    display: grid;
+  }
+
+  html:has(.lighting-experience[data-opening]) {
+    scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .site-shell:has(.lighting-experience[data-opening]) .mobile-menu {
+    position: absolute;
+    top: 100%;
+    right: max(24px, calc((100% - 1240px) / 2));
+    width: min(300px, calc(100% - 48px));
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid #23334b;
+    border-radius: 8px;
+    background: #05070c;
+  }
+
+  .site-shell:has(.lighting-experience[data-opening]) .mobile-menu a {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .lighting-experience {
+    height: calc(100dvh + 150svh);
+  }
+
+  .site-shell:has(.lighting-experience[data-opening]) .nav-inner > :is(.nav-links, .desktop-quote) {
+    display: none;
+  }
+
+  .site-shell:has(.lighting-experience[data-opening]) .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (orientation: portrait) {
+  .lighting-venue {
+    width: min(114%, 180svh);
+    mask-image: linear-gradient(transparent, #000 23%, #000 72%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lighting-panel {
+    --finale: 1;
+    --venue-reveal: 1;
+    --photo-brightness: 0.76;
+  }
+
+  .lighting-intro {
+    display: none;
+  }
+}
