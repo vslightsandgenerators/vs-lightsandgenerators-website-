@@ -14,6 +14,13 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { business } from "../config/business";
 
+const tagManagerSrc = "https://www.googletagmanager.com/gtm.js?id=GTM-WL8S8MLB";
+const tagManagerInit = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -116,6 +123,8 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: tagManagerInit }} />
+        <script async src={tagManagerSrc} />
         <HeadContent />
       </head>
       <body>
