@@ -4,11 +4,12 @@ import {
   Lightbulb,
   Zap,
   AudioLines,
-  Sparkles,
-  HeartHandshake,
-  ShieldCheck,
-  Focus,
-  SlidersHorizontal,
+  ClipboardCheck,
+  Spotlight,
+  PlugZap,
+  CalendarCheck,
+  ScanEye,
+  Headset,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -121,24 +122,35 @@ export function Services({ enquire }: { enquire: (service: string) => void }) {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const supportsHover = window.matchMedia("(hover: hover)");
+    const mobile = window.matchMedia("(max-width: 760px)");
     let timer: number | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        window.clearInterval(timer);
-        if (!entry?.isIntersecting || entry.intersectionRatio < 0.25) return;
+    let inView = false;
+    const scheduleAutoplay = () => {
+      window.clearInterval(timer);
+      if (!inView) return;
 
-        timer = window.setInterval(() => {
+      timer = window.setInterval(
+        () => {
           if (reducedMotion.matches || document.hidden || carousel.contains(document.activeElement))
             return;
           if (supportsHover.matches && carousel.matches(":hover")) return;
           carouselApi.scrollNext();
-        }, 5000);
+        },
+        mobile.matches ? 3000 : 5000,
+      );
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = !!entry && entry.isIntersecting && entry.intersectionRatio >= 0.25;
+        scheduleAutoplay();
       },
       { threshold: 0.25 },
     );
     observer.observe(carousel);
+    mobile.addEventListener("change", scheduleAutoplay);
     return () => {
       observer.disconnect();
+      mobile.removeEventListener("change", scheduleAutoplay);
       window.clearInterval(timer);
     };
   }, [carouselApi]);
@@ -306,32 +318,32 @@ export function Equipment({ enquire }: { enquire: (service: string) => void }) {
 }
 const values = [
   {
-    icon: ShieldCheck,
+    icon: ClipboardCheck,
     title: "Professional Approach",
     description: "Thoughtful planning and organized preparation from the first conversation.",
   },
   {
-    icon: Sparkles,
+    icon: Spotlight,
     title: "Creative Lighting Solutions",
     description: "Lighting that complements your venue, your theme and your vision.",
   },
   {
-    icon: Zap,
+    icon: PlugZap,
     title: "Dependable Power Planning",
     description: "Power arrangements considered alongside the needs of your event.",
   },
   {
-    icon: SlidersHorizontal,
+    icon: CalendarCheck,
     title: "Event-Focused Solutions",
     description: "No two events are alike. Your requirements shape our approach.",
   },
   {
-    icon: Focus,
+    icon: ScanEye,
     title: "Attention to Detail",
     description: "From the first fixture to the final spotlight, the details matter.",
   },
   {
-    icon: HeartHandshake,
+    icon: Headset,
     title: "Customer-Focused Service",
     description: "We listen, collaborate and keep your event at the heart of the plan.",
   },
@@ -348,7 +360,9 @@ export function WhyUs() {
         <div className="values-grid">
           {values.map(({ icon: Icon, title, description }) => (
             <article className="value-item reveal" key={title}>
-              <Icon />
+              <span className="value-icon" aria-hidden="true">
+                <Icon />
+              </span>
               <div>
                 <h3>{title}</h3>
                 <p>{description}</p>
