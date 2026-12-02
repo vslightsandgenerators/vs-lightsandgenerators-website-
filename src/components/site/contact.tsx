@@ -101,7 +101,7 @@ export function Contact({
     );
   }
   return (
-    <section className="section contact-section" id="contact">
+    <section className="section contact-section" id="contact" tabIndex={-1}>
       <div className="container contact-layout">
         <div className="contact-copy">
           <div className="eyebrow">Let's create something brilliant</div>

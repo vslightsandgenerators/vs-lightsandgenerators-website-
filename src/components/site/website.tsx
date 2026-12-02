@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { business } from "@/config/business";
@@ -11,6 +12,40 @@ export function Website() {
   const [service, setService] = useState("");
   const [version, setVersion] = useState(0);
   const root = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target || !root.current?.contains(target)) return;
+
+    target.scrollIntoView({ behavior: "instant" });
+    void navigate({ to: "/", search: true, hash: "", replace: true, resetScroll: false });
+  }, [navigate]);
+
+  function handleSectionLink(event: MouseEvent<HTMLDivElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      !(event.target instanceof Element)
+    ) {
+      return;
+    }
+
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target || !event.currentTarget.contains(target)) return;
+
+    event.preventDefault();
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  }
+
   function enquire(name: string) {
     const mapping: Record<string, string> = {
       "Wedding & Decorative Lighting": "Wedding Lighting",
@@ -47,6 +82,7 @@ export function Website() {
   return (
     <div
       ref={root}
+      onClick={handleSectionLink}
       className={
         business.phone || business.whatsapp ? "site-shell has-mobile-actions" : "site-shell"
       }

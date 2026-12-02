@@ -94,6 +94,7 @@ export default function LightingExperience() {
   return (
     <section
       id="home"
+      tabIndex={-1}
       className="lighting-experience"
       ref={section}
       data-opening=""

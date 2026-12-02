@@ -45,7 +45,7 @@ export function SectionTitle({
 }
 export function About() {
   return (
-    <section className="section" id="about">
+    <section className="section" id="about" tabIndex={-1}>
       <div className="container about-layout">
         <div className="about-image reveal">
           <img
@@ -154,7 +154,7 @@ export function Services({ enquire }: { enquire: (service: string) => void }) {
   }, [carouselApi]);
 
   return (
-    <section className="section services-section" id="services">
+    <section className="section services-section" id="services" tabIndex={-1}>
       <div className="container">
         <SectionTitle label="What we do">
           Everything Your Event
