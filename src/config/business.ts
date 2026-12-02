@@ -8,14 +8,18 @@ import logo from "@/assets/vs-lights-logo.png";
 export const business = {
   name: "VS Lights & Generators",
   yearsOfExperience: 10,
-  phone: "7840951518",
-  whatsapp: "",
+  phone: "+91 7840951518",
+  whatsapp: "917840951518",
   email: "vslightsandgenerators@gmail.com",
   address: "A/P, Uruli Kanchan, Pune-412202",
   locations: "",
   logo,
   socials: [] as { name: string; url: string }[],
 };
+export const phoneHref = `tel:${business.phone.replace(/\s/g, "")}`;
+export const whatsAppHref = business.whatsapp
+  ? `https://wa.me/${business.whatsapp.replace(/\D/g, "")}`
+  : "";
 export const images = { stage, wedding, power, corporate, lights };
 export const services = [
   {

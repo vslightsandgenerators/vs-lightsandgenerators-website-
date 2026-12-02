@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowUpRight, ArrowUp, MessageCircle, Phone } from "lucide-react";
+import { Menu, X, ArrowUpRight, ArrowUp, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { business } from "@/config/business";
+import { business, phoneHref, whatsAppHref } from "@/config/business";
+import whatsAppLogo from "@/assets/whatsapp-glyph-white.svg";
 export const navigation = [
   ["Home", "home"],
   ["About", "about"],
@@ -120,7 +121,7 @@ export function Footer() {
                 <div>
                   <dt>Phone</dt>
                   <dd>
-                    <a href={`tel:${business.phone}`}>{business.phone}</a>
+                    <a href={phoneHref}>{business.phone}</a>
                   </dd>
                 </div>
               )}
@@ -149,26 +150,21 @@ export function QuickContact() {
   if (!business.phone && !business.whatsapp) return null;
   return (
     <>
-      {business.whatsapp && (
+      {whatsAppHref && (
         <a
           className="quick-whatsapp"
-          href={`https://wa.me/${business.whatsapp.replace(/\D/g, "")}`}
+          href={whatsAppHref}
           aria-label="Enquire on WhatsApp"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <MessageCircle />
+          <img src={whatsAppLogo} alt="" width={32} height={32} />
         </a>
       )}
       <div className="mobile-actions">
         {business.phone && (
-          <a href={`tel:${business.phone}`}>
+          <a href={phoneHref}>
             <Phone /> Call Now
-          </a>
-        )}
-        {business.whatsapp && (
-          <a href={`https://wa.me/${business.whatsapp.replace(/\D/g, "")}`}>
-            <MessageCircle /> WhatsApp
           </a>
         )}
         <a href="#contact">
