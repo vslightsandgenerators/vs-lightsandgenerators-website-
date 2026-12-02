@@ -31,7 +31,5 @@ export const quoteSchema = z.object({
   location: z.string().trim().min(2, "Enter your event location.").max(250),
   budget: z.string().max(100).default(""),
   requirements: z.string().max(3000).default(""),
-  privacy_consent: z.boolean().default(false),
-  website: z.string().max(0, "Unable to submit this request.").default(""),
 });
 export type QuoteInput = z.input<typeof quoteSchema>;

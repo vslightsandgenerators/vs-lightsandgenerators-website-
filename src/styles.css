@@ -856,21 +856,13 @@ textarea {
   font-size: 13px;
   line-height: 1.5;
 }
-.privacy-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: var(--muted-foreground);
-  font-size: 14px;
-  margin: 22px 0;
-}
-.privacy-check input {
-  accent-color: var(--primary);
-  margin-top: 4px;
+.quote-form form > .field-error {
+  margin-top: 12px;
 }
 .quote-form .form-submit {
   width: 100%;
   font-size: 15px;
+  margin-top: 22px;
 }
 .form-footnote {
   color: var(--muted-foreground);
@@ -905,9 +897,6 @@ textarea {
 }
 .success-panel p {
   color: var(--muted-foreground);
-}
-.honeypot {
-  display: none;
 }
 .footer {
   padding: 65px 0 22px;

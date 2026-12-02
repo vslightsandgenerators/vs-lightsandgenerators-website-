@@ -1,6 +1,6 @@
 # VS Lights & Generators
 
-Cinematic single-page event lighting and power website. React 19, TanStack Start, TypeScript, Tailwind v4, GSAP ScrollTrigger and Motion. Enquiry handling runs through a same-origin TanStack Start server function.
+Cinematic single-page event lighting and power website. React 19, TanStack Start, TypeScript, Tailwind v4, GSAP ScrollTrigger and Motion. Enquiries go directly to the business WhatsApp number.
 
 ## Development
 
@@ -14,9 +14,7 @@ Generated images are original demonstration visuals, not completed client projec
 
 ## Enquiries
 
-Requests are stored in `quote_requests`. Open Lovable **More → Database → quote_requests** to see them. Browser and server validate names, Indian mobile numbers, emails, required fields and future dates. The database handler atomically caps requests to three per mobile per hour; the server enforces a honeypot. RLS blocks visitor reads, updates and deletes. The handler returns only the submission ID.
-
-No owner email is currently sent. Enable a verified sender domain on a paid plan, provide the owner's notification email, then request notification wiring. Domain verification alone does not enable notifications. Do not put private credentials in browser configuration or the repository.
+The browser validates the form and opens a prefilled chat using the WhatsApp number in `src/config/business.ts`. Visitors tap **Send** in WhatsApp to deliver the enquiry. The form requires a configured WhatsApp number only.
 
 ## Animation and accessibility
 
@@ -26,6 +24,6 @@ The lighting show's photographic backdrop was found on the [Eventinterface Pinte
 
 ## Deployment
 
-Recommended: publish through Lovable; database and server functions remain connected. The build targets Lovable's edge runtime and is **not** a standalone static Vite site. A plain Vercel static upload or Hostinger shared-hosting upload cannot run the enquiry server. External deployments require a compatible TanStack Start server adapter, provisioned server-side credentials and verification of the enquiry flow. Do not deploy only generated client assets if quotation submission is required.
+The application build targets Lovable's edge runtime through TanStack Start. External deployments require a compatible TanStack Start adapter. Verify the WhatsApp link on the deployed site.
 
 After confirming the production domain, add its canonical URL, sitemap, structured data using verified business details, and any supplied GA4 or Search Console identifiers. Do not use the preview URL as a production canonical.

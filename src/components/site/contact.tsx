@@ -1,19 +1,8 @@
 import { useState, useEffect, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import {
-  ArrowUpRight,
-  ShieldCheck,
-  CheckCircle2,
-  Phone,
-  MessageCircle,
-  Mail,
-  MapPin,
-  LoaderCircle,
-} from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Phone, MessageCircle, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { business, phoneHref, serviceOptions, whatsAppHref } from "@/config/business";
 import { quoteSchema, todayInIndia } from "@/lib/quote-validation";
-import { submitQuote } from "@/lib/quote.functions";
 export function Contact({
   selectedService,
   selectionVersion,
@@ -23,13 +12,13 @@ export function Contact({
 }) {
   const [service, setService] = useState(selectedService);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [busy, setBusy] = useState(false);
-  const [confirmation, setConfirmation] = useState<{ whatsAppUrl?: string } | null>(null);
+  const [messageUrl, setMessageUrl] = useState("");
   const [status, setStatus] = useState("");
-  const send = useServerFn(submitQuote);
+  const [formReady, setFormReady] = useState(false);
   useEffect(() => {
     setService(selectedService);
-    setConfirmation(null);
+    setMessageUrl("");
+    setFormReady(true);
   }, [selectedService, selectionVersion]);
   function getData(form: HTMLFormElement) {
     const fd = new FormData(form);
@@ -43,13 +32,10 @@ export function Contact({
       location: String(fd.get("location") ?? ""),
       budget: String(fd.get("budget") ?? ""),
       requirements: String(fd.get("requirements") ?? ""),
-      privacy_consent: fd.get("privacy_consent") === "on",
-      website: String(fd.get("website") ?? ""),
     };
   }
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
     const result = quoteSchema.safeParse(getData(e.currentTarget));
     if (!result.success) {
       const issues: Record<string, string> = {};
@@ -61,38 +47,29 @@ export function Contact({
       return;
     }
     setErrors({});
-    setBusy(true);
-    setStatus("");
-    try {
-      const quote = result.data;
-      await send({ data: quote });
-      const message = [
-        `Hello ${business.name}! I'd like to follow up on my quote request.`,
-        "",
-        `Name: ${quote.full_name}`,
-        `Mobile: +91 ${quote.mobile}`,
-        `Email: ${quote.email}`,
-        `Event type: ${quote.event_type}`,
-        `Service: ${quote.service}`,
-        `Event date: ${quote.event_date}`,
-        `Location: ${quote.location}`,
-        ...(quote.budget.trim() ? [`Budget: ${quote.budget.trim()}`] : []),
-        ...(quote.requirements.trim() ? [`Requirements: ${quote.requirements.trim()}`] : []),
-      ].join("\n");
-      const whatsAppUrl = whatsAppHref
-        ? `${whatsAppHref}?text=${encodeURIComponent(message)}`
-        : undefined;
-      setConfirmation({ whatsAppUrl });
-      if (whatsAppUrl) window.location.assign(whatsAppUrl);
-    } catch (error) {
-      setStatus(
-        error instanceof Error
-          ? error.message
-          : "Your request could not be saved. Please try again.",
-      );
-    } finally {
-      setBusy(false);
+    if (!whatsAppHref) {
+      setStatus("WhatsApp enquiries are currently unavailable.");
+      return;
     }
+    setStatus("");
+    const quote = result.data;
+    const message = [
+      `Hello ${business.name}! I'd like to request a quote for my event.`,
+      "",
+      `Name: ${quote.full_name}`,
+      `Mobile: +91 ${quote.mobile}`,
+      `Email: ${quote.email}`,
+      `Event type: ${quote.event_type}`,
+      `Service: ${quote.service}`,
+      `Event date: ${quote.event_date}`,
+      `Location: ${quote.location}`,
+      ...(quote.budget.trim() ? [`Budget: ${quote.budget.trim()}`] : []),
+      ...(quote.requirements.trim() ? [`Requirements: ${quote.requirements.trim()}`] : []),
+    ].join("\n");
+    const url = new URL(whatsAppHref);
+    url.searchParams.set("text", message);
+    setMessageUrl(url.href);
+    window.location.assign(url.href);
   }
   function error(name: string) {
     return errors[name] ? (
@@ -181,32 +158,20 @@ export function Contact({
           </div>
         </div>
         <div className="quote-form">
-          {confirmation ? (
+          {messageUrl ? (
             <div className="success-panel" role="status">
-              <CheckCircle2 />
-              <h3>
-                Your vision is
-                <br />
-                one step closer.
-              </h3>
-              <p>Your quotation request has been received by VS Lights & Generators.</p>
-              {confirmation.whatsAppUrl && (
-                <Button asChild className="site-button">
-                  <a href={confirmation.whatsAppUrl}>
-                    <MessageCircle aria-hidden="true" /> Open WhatsApp
-                  </a>
-                </Button>
-              )}
-              <Button
-                variant="outline"
-                className="site-button"
-                onClick={() => setConfirmation(null)}
-              >
+              <MessageCircle aria-hidden="true" />
+              <h3>Your enquiry is ready.</h3>
+              <p>Tap Send in WhatsApp to share it with VS Lights &amp; Generators.</p>
+              <Button asChild className="site-button">
+                <a href={messageUrl}>Open WhatsApp</a>
+              </Button>
+              <Button variant="outline" className="site-button" onClick={() => setMessageUrl("")}>
                 Plan another event <ArrowUpRight />
               </Button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate>
+            <form method="post" onSubmit={handleSubmit} noValidate>
               <h3 className="form-heading">Let’s talk about your event.</h3>
               <div className="form-grid">
                 {input("full_name", "Full Name", "text", "Your full name")}
@@ -273,33 +238,17 @@ export function Contact({
                   {error("requirements")}
                 </div>
               </div>
-              <div className="honeypot" aria-hidden="true">
-                <label htmlFor="website">Website</label>
-                <input id="website" name="website" tabIndex={-1} autoComplete="off" />
-              </div>
-              <label className="privacy-check">
-                <input type="checkbox" name="privacy_consent" /> I agree that my details may be used
-                to contact me about this event enquiry. (Optional)
-              </label>
               {status && (
                 <div className="field-error" role="alert">
                   {status}
                 </div>
               )}
-              <Button type="submit" className="site-button form-submit" disabled={busy}>
-                {busy ? (
-                  <>
-                    <LoaderCircle className="animate-spin" /> Sending Your Request
-                  </>
-                ) : (
-                  <>
-                    Request My Quote <ArrowUpRight />
-                  </>
-                )}
+              <Button type="submit" className="site-button form-submit" disabled={!formReady}>
+                Continue to WhatsApp <ArrowUpRight aria-hidden="true" />
               </Button>
               {whatsAppHref && (
                 <p className="form-footnote">
-                  After your request is saved, WhatsApp opens with your details ready to send.
+                  WhatsApp opens with your details. Tap Send there to share your enquiry.
                 </p>
               )}
             </form>

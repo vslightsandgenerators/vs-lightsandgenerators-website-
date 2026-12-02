@@ -21,8 +21,6 @@ describe("Quotation requirements", () => {
   it("rejects nonexistent dates", () =>
     expect(quoteSchema.safeParse({ ...valid, event_date: "2099-02-30" }).success).toBe(false));
   it("makes budget optional", () => expect(quoteSchema.parse(valid).budget).toBe(""));
-  it("rejects honeypot submissions", () =>
-    expect(quoteSchema.safeParse({ ...valid, website: "spam" }).success).toBe(false));
   it("calculates date in India at midnight", () =>
     expect(todayInIndia(new Date("2026-12-01T19:00:00Z"))).toBe("2026-12-02"));
 });

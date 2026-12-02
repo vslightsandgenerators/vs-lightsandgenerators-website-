@@ -33,5 +33,5 @@ use the editor.
 - Keep the public website at `/` with anchor sections; the supplied brief explicitly requires one continuous scrolling experience.
 - Centralize editable business details, services, equipment and demonstration gallery items in the business configuration; unverified contact details remain empty.
 - Use TanStack Start and TypeScript for platform-compatible routing and server functions, rather than adding a separate Express server.
-- Quote submission uses shared validation and a server-only database function with atomic per-mobile rate limiting; visitors cannot read enquiries.
+- The quote form validates in the browser and opens a prefilled WhatsApp chat. Visitors send the message in WhatsApp.
 - Scope GSAP animation cleanup and provide stacked static story scenes on mobile and for reduced motion.
