@@ -7,8 +7,6 @@
 }
 
 .lighting-experience {
-  --lighting-panel-height: 100dvh;
-  --lighting-scroll-distance: 205svh;
   position: relative;
   background: #000;
 }
@@ -18,7 +16,7 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  height: var(--lighting-panel-height);
+  height: 100dvh;
   overflow: clip;
   color: #fff;
   background: #000;
@@ -221,7 +219,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .lighting-experience {
-    height: calc(var(--lighting-panel-height) + var(--lighting-scroll-distance));
+    height: calc(100dvh + 205svh);
   }
 
   .lighting-panel {
@@ -282,7 +280,7 @@
 
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
   .lighting-experience {
-    --lighting-scroll-distance: 150svh;
+    height: calc(100dvh + 150svh);
   }
 
   .site-shell:has(.lighting-experience[data-opening]) .nav-inner > :is(.nav-links, .desktop-quote) {
@@ -291,26 +289,6 @@
 
   .site-shell:has(.lighting-experience[data-opening]) .menu-toggle {
     display: inline-flex;
-  }
-}
-
-@media (max-width: 760px) {
-  .lighting-experience {
-    --lighting-panel-height: clamp(380px, 68svh, 560px);
-    --lighting-scroll-distance: 70svh;
-  }
-
-  .lighting-world {
-    align-items: end;
-  }
-
-  .lighting-finale {
-    align-self: end;
-    margin-bottom: 8px;
-  }
-
-  .lighting-experience + #about {
-    padding-block-start: 20px;
   }
 }
 
