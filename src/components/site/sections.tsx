@@ -219,45 +219,6 @@ export function Services({ enquire }: { enquire: (service: string) => void }) {
     </section>
   );
 }
-export function Events() {
-  const events = [
-    ["Weddings & Receptions", "For the moments you’ll always remember.", images.wedding],
-    ["Concerts & Live Shows", "Give every performance its spotlight.", images.stage],
-    ["Corporate Events", "Create a lasting impression.", images.corporate],
-    ["Outdoor Celebrations", "Let the evening come alive.", images.wedding],
-    ["Exhibitions & Trade Shows", "Put your ideas in the best light.", images.corporate],
-  ];
-  return (
-    <section className="section" id="events">
-      <div className="container">
-        <SectionTitle
-          label="Made for your moment"
-          description="Different occasions. Different visions. The same attention to every detail."
-        >
-          Every Occasion Deserves
-          <br />
-          Its Own <em>Spotlight.</em>
-        </SectionTitle>
-        <div className="events-grid">
-          {events.map(([title, description, img]) => (
-            <article className="event-tile reveal" key={title}>
-              <img src={img} alt={title} loading="lazy" width={1536} height={1024} />
-              <div className="event-title">
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="occasion-list">
-          <span>Festivals & Cultural Events</span>
-          <span>Private Parties</span>
-          <span>Product Launches</span>
-        </div>
-      </div>
-    </section>
-  );
-}
 export function Equipment({ enquire }: { enquire: (service: string) => void }) {
   return (
     <section

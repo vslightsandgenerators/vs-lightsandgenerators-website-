@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { business } from "@/config/business";
 import { Navbar, Footer, QuickContact } from "./navigation";
 import LightingExperience from "./LightingExperience.jsx";
-import { About, Services, Events, Equipment, WhyUs, Process, Cta } from "./sections";
+import { About, Services, Equipment, WhyUs, Process, Cta } from "./sections";
 import { Faq } from "./faq";
 import { Contact } from "./contact";
 export function Website() {
@@ -57,7 +57,6 @@ export function Website() {
         <About />
         <Equipment enquire={enquire} />
         <Services enquire={enquire} />
-        <Events />
         <WhyUs />
         <Process />
         <Cta />
