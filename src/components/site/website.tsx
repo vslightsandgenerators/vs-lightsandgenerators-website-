@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { business } from "@/config/business";
 import { Navbar, Footer, QuickContact } from "./navigation";
 import LightingExperience from "./LightingExperience.jsx";
@@ -11,7 +10,6 @@ import { Contact } from "./contact";
 export function Website() {
   const [service, setService] = useState("");
   const [version, setVersion] = useState(0);
-  const [privacy, setPrivacy] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   function enquire(name: string) {
     const mapping: Record<string, string> = {
@@ -66,28 +64,8 @@ export function Website() {
         <Faq />
         <Contact selectedService={service} selectionVersion={version} />
       </main>
-      <Footer onPrivacy={() => setPrivacy(true)} />
+      <Footer />
       <QuickContact />
-      <Dialog open={privacy} onOpenChange={setPrivacy}>
-        <DialogContent>
-          <DialogTitle>Privacy Policy</DialogTitle>
-          <DialogDescription>VS Lights & Generators · Event enquiries</DialogDescription>
-          <div className="privacy-content">
-            <p>
-              When you submit an enquiry, we collect the contact details and event information you
-              choose to provide. This information is securely stored and used to review your
-              requirements and discuss your event.
-            </p>
-            <h3>Your information</h3>
-            <p>We keep your enquiry and contact details private.</p>
-            <h3>Questions or corrections</h3>
-            <p>
-              To ask about information you submitted, send a new enquiry and mention your earlier
-              request. {business.email && `You can also contact ${business.email}.`}
-            </p>
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

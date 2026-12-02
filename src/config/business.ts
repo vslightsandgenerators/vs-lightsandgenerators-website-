@@ -8,10 +8,10 @@ import logo from "@/assets/vs-lights-logo.png";
 export const business = {
   name: "VS Lights & Generators",
   yearsOfExperience: 10,
-  phone: "",
+  phone: "7840951518",
   whatsapp: "",
-  email: "",
-  address: "",
+  email: "vslightsandgenerators@gmail.com",
+  address: "A/P, Uruli Kanchan, Pune-412202",
   locations: "",
   logo,
   socials: [] as { name: string; url: string }[],

@@ -124,8 +124,6 @@
 .lighting-intro-description {
   margin-top: clamp(15px, 2.5svh, 24px);
   color: #f7e9db;
-  font-size: clamp(0.9rem, 2vw, 1.2rem);
-  line-height: 1.4;
 }
 
 .lighting-scroll-cue {
@@ -195,7 +193,6 @@
 
 .lighting-tagline {
   color: #fff1d6;
-  font-size: clamp(0.78rem, 2.6vw, 1.05rem);
 }
 
 .lighting-actions {

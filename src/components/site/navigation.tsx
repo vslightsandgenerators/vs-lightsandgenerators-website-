@@ -8,7 +8,7 @@ export const navigation = [
   ["Services", "services"],
   ["Contact", "contact"],
 ];
-export function Brand() {
+export function Brand({ tagline }: { tagline?: string }) {
   return (
     <a href="#home" className="brand" aria-label="VS Lights and Generators home">
       {business.logo && (
@@ -19,6 +19,7 @@ export function Brand() {
       <span className="brand-text">
         {business.logo ? "LIGHTS & GENERATORS" : business.name.toUpperCase()}
         <small>Event Lighting & Power Solutions</small>
+        {tagline && <span className="footer-tagline">{tagline}</span>}
       </span>
     </a>
   );
@@ -99,50 +100,43 @@ export function Navbar() {
     </header>
   );
 }
-export function Footer({ onPrivacy }: { onPrivacy: () => void }) {
+export function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" id="site-footer">
       <div className="container">
         <div className="footer-top">
           <div>
-            <Brand />
-            <p className="footer-description">
-              Professional event lighting and dependable power, thoughtfully brought together for
-              your celebration.
-            </p>
-            <p className="footer-tagline">
-              Lighting Experiences.
-              <br />
-              Powering Celebrations.
-            </p>
+            <Brand tagline="Lighting Experiences. Powering Celebrations." />
           </div>
-          <div>
-            <h3>Explore</h3>
-            <div className="footer-links">
-              {navigation.slice(1).map(([name, id]) => (
-                <a key={id} href={`#${id}`}>
-                  {name}
-                </a>
-              ))}
-              <a href="#contact">Request a Quote</a>
-            </div>
-          </div>
-          <div>
-            <h3>Our expertise</h3>
-            <div className="footer-links">
-              <a href="#services">Event & Stage Lighting</a>
-              <a href="#services">Wedding & Decorative Lighting</a>
-              <a href="#services">Generator Rental</a>
-              <a href="#services">Corporate Event Lighting</a>
-              <a href="#services">Event Power Solutions</a>
-            </div>
-          </div>
+          <address className="footer-contact">
+            <dl>
+              {business.address && (
+                <div>
+                  <dt>Address</dt>
+                  <dd>{business.address}</dd>
+                </div>
+              )}
+              {business.phone && (
+                <div>
+                  <dt>Phone</dt>
+                  <dd>
+                    <a href={`tel:${business.phone}`}>{business.phone}</a>
+                  </dd>
+                </div>
+              )}
+              {business.email && (
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${business.email}`}>{business.email}</a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </address>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} VS Lights & Generators. All rights reserved.</span>
-          <Button variant="link" className="text-action" onClick={onPrivacy}>
-            Privacy Policy
-          </Button>
           <a href="#home" className="text-action">
             Back to top <ArrowUp />
           </a>
