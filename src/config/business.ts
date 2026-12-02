@@ -40,19 +40,20 @@ export const services = [
     name: "Stage Lighting",
     image: lights,
     description:
-      "Dynamic spotlights and performance-focused lighting that put your stage in the spotlight.",
+      "Sharpy moving-head lights and LED stage lighting for concerts, performances and live shows.",
     icon: "stage",
   },
   {
     name: "Generator Rental",
     image: power,
-    description: "Dependable generator arrangements to power your event, indoors or outdoors.",
+    description: "Ask about genset rentals from 35 to 250 kVA for indoor and outdoor events.",
     icon: "power",
   },
   {
     name: "Wedding & Decorative Lighting",
     image: wedding,
-    description: "Warm, elegant illumination for your most unforgettable moments.",
+    description:
+      "Decorative lighting for wedding venues, reception stages and outdoor celebrations.",
     icon: "light",
   },
   {

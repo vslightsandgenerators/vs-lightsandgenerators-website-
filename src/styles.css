@@ -46,6 +46,7 @@
   --glass: oklch(0.127 0.015 264 / 0.9);
   --shadow: 0 18px 70px oklch(0 0 0 / 0.3);
   --radius: 6px;
+  --nav-height: 94px;
 }
 * {
   box-sizing: border-box;
@@ -54,7 +55,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  scroll-padding-top: calc(var(--nav-height) + 1px);
 }
 body {
   margin: 0;
@@ -130,8 +131,9 @@ textarea {
   margin-inline: auto;
 }
 .section {
-  padding-block: clamp(36px, 4.5vw, 64px);
-  scroll-margin-top: 100px;
+  --section-padding: clamp(36px, 4.5vw, 64px);
+  padding-block: var(--section-padding);
+  scroll-margin-top: calc(18px - var(--section-padding));
 }
 .eyebrow {
   display: flex;
@@ -239,7 +241,7 @@ textarea {
   border-color: var(--border);
 }
 .nav-inner {
-  height: 94px;
+  height: var(--nav-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -495,7 +497,6 @@ textarea {
 .section.equipment-section {
   border-top: 1px solid var(--border);
   background: linear-gradient(180deg, #0b1220, var(--background) 66%);
-  scroll-margin-top: 0;
 }
 .equipment-features {
   display: grid;
@@ -1030,13 +1031,10 @@ textarea {
 }
 @media (max-width: 760px) {
   html {
-    scroll-padding-top: 80px;
+    --nav-height: 78px;
   }
   .container {
     width: calc(100% - 40px);
-  }
-  .nav-inner {
-    height: 78px;
   }
   .site-header .brand-mark {
     width: 50px;

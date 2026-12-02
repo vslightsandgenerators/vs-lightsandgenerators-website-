@@ -65,14 +65,12 @@ export function About() {
             More Than <em>Power.</em>
           </h2>
           <p>
-            With <strong>{business.yearsOfExperience} years of experience</strong>, VS Lights &
-            Generators provides event lighting and dependable power for weddings, live shows and
-            corporate events.
+            Based in Uruli Kanchan, Pune, VS Lights &amp; Generators provides wedding lighting,
+            stage lighting for live shows and generator rentals for corporate and outdoor events.
           </p>
           <p>
-            From intimate celebrations to large-scale experiences, we bring creative lighting,
-            thoughtful power planning and attention to detail — so your vision can take centre
-            stage.
+            With <strong>{business.yearsOfExperience} years of experience</strong>, we help you plan
+            lighting and power around your venue, event schedule and equipment needs.
           </p>
           <div className="feature-list">
             {[
