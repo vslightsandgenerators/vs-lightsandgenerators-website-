@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight, ArrowUp, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { business, phoneHref, whatsAppHref } from "@/config/business";
+import { business, footerPhones, phoneHref, whatsAppHref } from "@/config/business";
 import whatsAppLogo from "@/assets/whatsapp-glyph-white.svg";
 export const navigation = [
   ["Home", "home"],
@@ -117,11 +117,15 @@ export function Footer() {
                   <dd>{business.address}</dd>
                 </div>
               )}
-              {business.phone && (
+              {footerPhones.length > 0 && (
                 <div>
                   <dt>Phone</dt>
-                  <dd>
-                    <a href={phoneHref}>{business.phone}</a>
+                  <dd className="footer-phone-links">
+                    {footerPhones.map(({ label, href }) => (
+                      <a key={href} href={href}>
+                        {label}
+                      </a>
+                    ))}
                   </dd>
                 </div>
               )}

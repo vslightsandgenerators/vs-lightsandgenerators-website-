@@ -9,6 +9,7 @@ export const business = {
   name: "VS Lights & Generators",
   yearsOfExperience: 10,
   phone: "+91 7840951518",
+  additionalPhones: ["+91 9881408248", "+91 9923560100"],
   whatsapp: "917840951518",
   email: "vslightsandgenerators@gmail.com",
   address: "A/P, Uruli Kanchan, Pune-412202",
@@ -16,7 +17,13 @@ export const business = {
   logo,
   socials: [] as { name: string; url: string }[],
 };
-export const phoneHref = `tel:${business.phone.replace(/\s/g, "")}`;
+function toPhoneHref(phone: string) {
+  return `tel:${phone.replace(/\s/g, "")}`;
+}
+export const phoneHref = toPhoneHref(business.phone);
+export const footerPhones = [business.phone, ...business.additionalPhones]
+  .filter(Boolean)
+  .map((phone) => ({ label: phone, href: toPhoneHref(phone) }));
 export const whatsAppHref = business.whatsapp
   ? `https://wa.me/${business.whatsapp.replace(/\D/g, "")}`
   : "";

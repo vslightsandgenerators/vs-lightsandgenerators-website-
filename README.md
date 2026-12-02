@@ -26,4 +26,4 @@ The lighting show's photographic backdrop was found on the [Eventinterface Pinte
 
 The application build targets Lovable's edge runtime through TanStack Start. External deployments require a compatible TanStack Start adapter. Verify the WhatsApp link on the deployed site.
 
-After confirming the production domain, add its canonical URL, sitemap, structured data using verified business details, and any supplied GA4 or Search Console identifiers. Do not use the preview URL as a production canonical.
+The site serves `/robots.txt` and `/sitemap.xml` using the hostname that serves the request. The sitemap lists the homepage. After confirming the production domain, add its canonical URL, structured data using verified business details, and any supplied GA4 or Search Console identifiers.

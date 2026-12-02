@@ -927,6 +927,11 @@ textarea {
 .footer-contact dd {
   margin: 0;
 }
+.footer-phone-links {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
 .footer-contact a:hover {
   color: var(--primary);
 }
