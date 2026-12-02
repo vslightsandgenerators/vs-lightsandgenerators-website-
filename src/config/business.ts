@@ -7,6 +7,7 @@ import koelGenerator from "@/assets/equipment/koel-generator.webp";
 import logo from "@/assets/vs-lights-logo.png";
 export const business = {
   name: "VS Lights & Generators",
+  siteUrl: "https://www.vslightsandgenerators.com/",
   yearsOfExperience: 10,
   phone: "+91 7840951518",
   additionalPhones: ["+91 9881408248", "+91 9923560100"],

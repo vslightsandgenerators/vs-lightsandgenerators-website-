@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Website } from "@/components/site/website";
+import { business } from "@/config/business";
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: business.siteUrl }],
     meta: [
       { title: "VS Lights & Generators | Event Lighting & Generator Power Solutions" },
       {
